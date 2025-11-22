@@ -9,9 +9,6 @@ app = Flask(__name__)
 
 ps = PorterStemmer()
 
-# -----------------------------------
-# Preprocessing Function
-# -----------------------------------
 def transform_text(text):
     text = text.lower()
     text = nltk.word_tokenize(text)
@@ -37,16 +34,12 @@ def transform_text(text):
     return " ".join(y)
 
 
-# -----------------------------------
-# Load vectorizer + model
-# -----------------------------------
+
 vectorizer = pickle.load(open("vectorizer.pkl", "rb"))
 model = pickle.load(open("model.pkl", "rb"))
 
 
-# -----------------------------------
-# Routes
-# -----------------------------------
+
 @app.route("/")
 def home():
     return render_template("index.html")     # we will create this page
@@ -75,8 +68,6 @@ def predict():
         return render_template("index.html", prediction=prediction, message=input_sms)
 
 
-# -----------------------------------
-# Run
-# -----------------------------------
+
 if __name__ == "__main__":
     app.run(debug=True)
